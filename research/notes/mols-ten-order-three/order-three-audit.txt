@@ -1,0 +1,10 @@
+XFDGReview.orderThree : MolsReview.OrderThree
+XFDGReview.counterexampleOrders : MolsReview.CounterexampleOrders
+XFDGReview.faithfulOnColumns : MolsReview.FaithfulOnColumns
+'XFDGReview.orderThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XFDGReview.counterexampleOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XFDGReview.faithfulOnColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullReview replay passed
+XFDGReview.projectionOrders : MolsReview.ProjectionOrders
+'XFDGReview.projectionOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProjectionReview replay passed

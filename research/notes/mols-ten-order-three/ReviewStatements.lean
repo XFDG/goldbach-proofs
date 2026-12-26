@@ -1,6 +1,6 @@
 import Mathlib
 
-/- Public statements for review. The three propositions below are definitions.
+/- Public statements for review. The propositions below are definitions.
    Compiling this file checks the wording. It does not certify the propositions. -/
 namespace MolsReview
 open Equiv Finset
@@ -69,5 +69,36 @@ def TenOrigins : Prop :=
       ∃ (σ : Perm I) (π : I → Perm S) (b c : Perm S), σ 0 = i ∧
         relabel X σ π (t a) 0 = 0 ∧ relabel X σ π (t a) 1 = 0 ∧
         Normal (relabel X σ π) b c
+
+/-- D. A valid array with exactly three full symmetries satisfies the target. -/
+def OrderThree : Prop :=
+  ∀ X : Table, Valid X → Nat.card (Symmetry X) = 3 → Good X
+
+/-- E. The full group of a counterexample has order one or two. -/
+def CounterexampleOrders : Prop :=
+  ∀ X : Table, Valid X → ¬ Good X →
+    Nat.card (Symmetry X) = 1 ∨ Nat.card (Symmetry X) = 2
+
+/-- F. A counterexample has trivial kernel on the five columns. -/
+def FaithfulOnColumns : Prop :=
+  ∀ X : Table, Valid X → ¬ Good X → ∀ r : Perm R,
+    (∃ p : I → Perm S, ∀ t i, X (r t) i = p i (X t i)) → r = 1
+
+/-- Only these three coordinates are required to be preserved. -/
+def Autotopies (X : Table) (i j k : I) :=
+  {a : Perm S × Perm S × Perm S // ∃ u : Perm R, ∀ t,
+    X (u t) i = a.1 (X t i) ∧ X (u t) j = a.2.1 (X t j) ∧ X (u t) k = a.2.2 (X t k)}
+
+def Paratopies (X : Table) (i j k : I) :=
+  {u : Perm R × Perm (Fin 3) // ∃ a : Fin 3 → Perm S, ∀ t z,
+    X (u.1 t) (![i,j,k] (u.2 z)) = a z (X t (![i,j,k] z))}
+
+/-- G. Every three-column projection of a valid five-column array obeys
+    the paired bounds. No failure of the target is assumed here. -/
+def ProjectionOrders : Prop :=
+  ∀ X : Table, Valid X → ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
+    let m := Nat.card (Autotopies X i j k)
+    let n := Nat.card (Paratopies X i j k)
+    (m ∣ 4 ∧ n ∣ 24) ∨ (m = 3 ∧ n ∣ 18)
 
 end MolsReview
