@@ -1,0 +1,9 @@
+Conjectures.Goldbach.OrderThreeEdgePartition.{u_1, u_2} {T : Type u_1} {S : Type u_2} [DecidableEq T] [DecidableEq S]
+  (M : Finset T) (r : Equiv.Perm T) (e : T → S × S) (hr : r ^ 3 = 1) (hinj : Function.Injective e)
+  (stable : ∀ t ∈ M, r t ∈ M) (moves : ∀ t ∈ M, r t ≠ t) (link : ∀ (t : T), (e (r t)).2 = (e t).1) :
+  have C := Finset.image (Conjectures.Goldbach.OrderThreeEdgePartition_aux.tile r e) M;
+  M.card = C.card * 3 ∧
+    (∀ b ∈ C, b.card = 3 ∧ ∃ x y z, b = {(x, y), (y, z), (z, x)}) ∧
+      (↑C).PairwiseDisjoint id ∧ C.biUnion id = Finset.image e M
+'Conjectures.Goldbach.OrderThreeEdgePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderThreeEdgePartition replay passed

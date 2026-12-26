@@ -1,0 +1,7 @@
+XFDGReview.symmetry : MolsReview.SymmetryBound
+XFDGReview.rotation : MolsReview.RotationBlocks
+XFDGReview.ten : MolsReview.TenOrigins
+'XFDGReview.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XFDGReview.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XFDGReview.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrivateCheck replay passed
