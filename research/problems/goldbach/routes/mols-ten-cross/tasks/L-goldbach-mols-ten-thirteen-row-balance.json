@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-thirteen-row-balance",
+  "statement": "∀ (X : Fin 100 → Fin 5 → Fin 10) (U : Finset (Fin 100)) (i j k l m : Fin 5),\n    (∀ a b, a ≠ b → Function.Bijective (fun t => (X t a, X t b))) →\n    (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧ k ≠ l ∧ k ≠ m ∧ l ≠ m) →\n    let values := fun a => U.image (fun t => X t a)\n    (values i).card ≤ 4 → (values j).card ≤ 4 → (values k).card ≤ 4 →\n    (values l).card ≤ 6 → (values m).card ≤ 6 → 13 ≤ U.card →\n    let hit := fun t a => if X t a ∈ values a then 1 else 0\n    let degree := fun t => hit t i + hit t j + hit t k + hit t l + hit t m\n    let N := Finset.univ.filter fun t => degree t = 1\n    let P := Finset.univ.filter fun t => degree t = 3\n    let cnt := fun (V : Finset (Fin 100)) a x => (V.filter fun t => X t a = x).card\n    let unused := fun a b x y => ∀ t ∈ U, X t a = x → X t b ≠ y\n    N.card = 9 ∧ P.card = 10 ∧\n    (∀ t ∉ U, 1 ≤ degree t ∧ degree t ≤ 3) ∧\n    (∀ a, a = i ∨ a = j ∨ a = k → ∀ x,\n      (if x ∈ values a then 10 else 0) + cnt N a x = 3 * cnt U a x + cnt P a x) ∧\n    (∀ a, a = l ∨ a = m → ∀ x, cnt P a x = if cnt U a x = 2 then 2 else 0) ∧\n    ∀ a, a = i ∨ a = j ∨ a = k → ∀ x, cnt U a x = 3 →\n      ∃ r ∈ P, X r a = x ∧ cnt U l (X r l) = 2 ∧ cnt U m (X r m) = 2 ∧\n        unused a l x (X r l) ∧ unused a m x (X r m) ∧ unused l m (X r l) (X r m)",
+  "plain_statement": {
+    "zh": "在百行五列、十个符号且任意两列投影均为双射的阵列中，选至少十三行组成 U，五列在 U 内分别至多使用 4、4、4、6、6 个符号。若一行在某列使用了该列在 U 内出现过的符号，就称它命中该列。恰有九行命中一列，恰有十行命中三列，分别记为 N、P。U 外每行命中一至三列。在前三列的任一列，任一符号在 N 中的频数加上它在 U 中出现时的十或未出现时的零，等于它在 U 中频数的三倍加上在 P 中的频数。在后两列，P 中恰好是 U 中频数为二的符号各出现两次。前三列中任一在 U 内出现三次的符号，在 P 中有一行使用它，该行在后两列分别使用 U 中出现两次的符号，且这三列中的三个符号对均未在 U 中相应两列上出现。",
+    "en": "Take at least thirteen rows U in a 100-row array of five columns on ten symbols with bijective pair projections. Suppose that U uses at most 4, 4, 4, 6, 6 symbols in the five columns respectively. A hit reuses a symbol from U in the same column. The sets N and P of rows with one and three hits have sizes nine and ten respectively. Every row outside U has one to three hits. In each of the first three columns, the frequency of any symbol in N plus ten if present in U equals three times its frequency in U plus its frequency in P. In each of the last two columns, P contains exactly two occurrences of each symbol of frequency two in U and no others. Each symbol of frequency three in U in one of the first three columns occurs in a row of P whose last two symbols each occur twice in their respective columns in U. All three corresponding pairs are absent from U."
+  },
+  "brief": {
+    "zh": "按列独立计数，列序任取。该条件能排除一批十三行局部表。无须相容性假设，未断言其余表都可以扩展。",
+    "en": "Any order of the columns is allowed. The counts are local to each column. This rules out some thirteen-row tables without any compatibility assumption and makes no assertion that the remaining tables extend."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
