@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-iterated-projection-hall-cut",
+  "statement": "by\n  classical\n  let T := Fin 100\n  let I := Fin 5\n  let S := Fin 10\n  let Row := I → S\n  let Fits (r w : Row) := ∀ i j : I, i ≠ j → r i = w i → r j = w j → r = w\n  let Hall (M : Finset Row) :=\n    ∀ i j k : I, i ≠ j → i ≠ k → ∀ (x : S) (A B : Finset S),\n      (∀ r ∈ M, r i = x → r j ∈ A → r k ∉ B) → A.card + B.card ≤ 10\n  let Step (M : Finset Row) := M.filter fun r => Hall (M.filter (Fits r))\n  exact ∀ M : Finset Row,\n    let F := (Step^[M.card]) M\n    Step F = F ∧\n    (∀ U : Finset Row, U ⊆ M → Step U = U → U ⊆ F) ∧\n    ∀ X : T → Row, (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ t, X t ∈ M) → ∀ n : ℕ, (∀ t, X t ∈ (Step^[n]) M) ∧ Hall ((Step^[n]) M)",
+  "plain_statement": {
+    "zh": "在十个符号的五列候选行集 M 上反复执行下述筛选。至多经过 M 的行数那么多轮，就得到 M 中按包含关系最大的稳定子集。若一个百行阵列的任意两列投影均为双射，且所有行都在 M 中，则每一轮之后的候选集仍包含该阵列的所有行，并且满足下述 Hall 条件。此结论也包括第零轮。",
+    "en": "Iterate the filter below on a set M of candidate five-entry rows over ten symbols. In at most the initial number of rows, the process reaches the greatest stable subset of M under inclusion. If all rows of a 100-row array with bijective projections on every pair of distinct columns lie in M, then after every round the candidate set still contains every row of that array and satisfies the Hall condition below. This includes round zero."
+  },
+  "brief": {
+    "zh": "两行若在任何两个不同列上同时相等，就必须是同一行，满足这一要求称为相容。每轮对当前集合中的每行 r，只看集合内与 r 相容的行。仅当这些行满足 Hall 条件时才保留 r，各行同时更新。稳定指筛选一次后集合不变。Hall 条件要求对任意列 i 和符号 x，另取不同于 i 的列 j、k（允许 j 与 k 相同），若没有第 i 列取 x 的行同时在 j 取集合 A 的值并在 k 取集合 B 的值，则 A 和 B 的大小之和不超过 10。",
+    "en": "Two rows are compatible if agreement in any two distinct columns implies that the rows are identical. For each row r in the current set, examine the subset compatible with r. Keep r precisely if this subset satisfies the Hall condition. All rows are updated simultaneously. A stable set is unchanged by one round. For the Hall condition fix any column i, symbol x and columns j and k different from i, allowing j and k to coincide. If no row with entry x in i has its j-entry in A and its k-entry in B, then the sizes of A and B must sum to at most ten."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
