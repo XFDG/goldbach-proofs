@@ -27876,6 +27876,28 @@
       "route_source": "minor-truncation"
     },
     {
+      "id": "L-goldbach-mols-ten-completion-criterion",
+      "statement": "∀ g : Fin 5 → Fin 10 → Fin 4,\n    (∀ i j a b, i ≠ j → g i a = g i b → g j a = g j b → a = b) →\n    ((∃ (X : Fin 100 → Fin 5 → Fin 10) (r : Fin 10 → Fin 100)\n      (p : Fin 5 → Fin 4 → Fin 10),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) ∧\n      Function.Injective r ∧ (∀ i, Function.Injective (p i)) ∧\n      ∀ i j, X (r j) i = p i (g i j)) ↔\n    let V := Fin 5 × Fin 4\n    let visits := fun u : V => (Finset.univ.filter fun t => g u.1 t = u.2).card\n    let edge := {e : V × V // e.1.1 < e.2.1 ∧ e.1.1 ≠ e.2.1 ∧\n      ¬ ∃ t, g e.1.1 t = e.1.2 ∧ g e.2.1 t = e.2.2}\n    let single := Σ u : V, Fin (3 * visits u - 6)\n    let slot := edge ⊕ single\n    let sees := fun (z : slot) (u : V) =>\n      match z with\n      | .inl e => u = e.val.1 ∨ u = e.val.2\n      | .inr t => u = t.1\n    ∃ f : slot → Fin 5 → Fin 6,\n      let uses := fun (z : slot) (i : Fin 5) (c : Fin 6) =>\n        (∀ x, ¬ sees z (i,x)) ∧ f z i = c\n      (∀ i (u : V), i ≠ u.1 → ∀ c, ∃! z, sees z u ∧ uses z i c) ∧\n      (∀ i j, i ≠ j → ∀ c d, ∃! z, uses z i c ∧ uses z j d))",
+      "plain_statement": {
+        "zh": "给定十行五列、每列四种可用符号的表，任意两列投影均为单射。允许逐列重标符号。它能嵌入一个百行五列、十种符号且任意两列投影均为双射的阵列，当且仅当以下位置可以合法填色。每对位于不同列、没有同现过的旧符号给出一个双位置。对每个出现过 g 次的旧符号，另设 max(3g−6,0) 个单位置。保留位置上指定的旧符号，在其余各列填入六种新符号之一。要求在任意两列间，每个一旧一新符号对和每个新符号对都恰好出现一次。",
+        "en": "Let a ten-row, five-column table use an alphabet of four symbols per column, with every two-column projection injective. Up to independent relabeling in each column it embeds in a hundred-row array on ten symbols with bijective two-column projections if and only if the following filling exists. Create a row for every pair of old symbols in different columns that never occur together. For each old symbol of frequency g create max(3g−6,0) further rows carrying just that symbol. Keep the designated symbols and fill all other cells from six new symbols per column. Every pair across two distinct columns involving at least one new symbol must occur exactly once."
+      },
+      "brief": {
+        "zh": "旧符号连同列号一起计数。双位置固定两个旧符号，单位置固定一个。填色函数只读取其余列的取值。该判据不声称存在可行填色。",
+        "en": "Count each old symbol together with its column. Each double row fixes two old symbols and each single row fixes one. Only the other entries of the filling function are used. The criterion leaves feasibility open."
+      },
+      "imports": [],
+      "program": "foundation",
+      "parallel": true,
+      "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+      "track": "mols-ten-cross",
+      "role": "lemma",
+      "depends_on": [],
+      "module": "Conjectures.Goldbach.MolsTenCompletionCriterion",
+      "file": "lean/Conjectures/Goldbach/MolsTenCompletionCriterion.lean",
+      "route_source": "mols-ten-cross"
+    },
+    {
       "id": "L-goldbach-no-fan-cover86",
       "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      86 ≤ n ∧ (n = 86 →\n        ∃ i j k l m : Fin 5,\n          (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧\n            k ≠ l ∧ k ≠ m ∧ l ≠ m) ∧\n          (lines i).card = 6 ∧ (lines j).card = 6 ∧ (lines k).card = 6 ∧\n          (lines l).card = 3 ∧ (lines m).card = 3)",
       "plain_statement": {
