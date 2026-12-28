@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-thirteen-row-templates",
+  "statement": "∀ (X : Fin 100 → Fin 5 → Fin 10) (U : Finset (Fin 100)) (i j k l m : Fin 5),\n    (∀ a b, a ≠ b → Function.Bijective (fun t => (X t a, X t b))) →\n    (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧ k ≠ l ∧ k ≠ m ∧ l ≠ m) →\n    let values := fun a => U.image (fun t => X t a)\n    (values i).card ≤ 4 → (values j).card ≤ 4 → (values k).card ≤ 4 →\n    (values l).card ≤ 6 → (values m).card ≤ 6 → 13 ≤ U.card →\n    let shapes : Fin 6 → List (Fin 4 × Fin 4 × Fin 4) := ![\n    [(0,1,2),(0,2,1),(0,3,0),(1,0,3),(1,2,0),(1,3,1),(2,0,1),(2,1,3),(2,3,2),(3,0,0),(3,1,1),(3,2,2),(3,3,3)],\n    [(0,1,3),(0,2,1),(0,3,0),(1,0,2),(1,2,3),(1,3,1),(2,0,3),(2,1,0),(2,3,2),(3,0,0),(3,1,1),(3,2,2),(3,3,3)],\n    [(0,1,3),(0,2,1),(0,3,0),(1,0,1),(1,2,0),(1,3,2),(2,0,3),(2,1,2),(2,3,1),(3,0,0),(3,1,1),(3,2,2),(3,3,3)],\n    [(0,1,3),(0,2,1),(0,3,0),(1,0,3),(1,2,0),(1,3,2),(2,0,2),(2,1,0),(2,3,1),(3,0,0),(3,1,1),(3,2,2),(3,3,3)],\n    [(0,1,2),(0,2,0),(0,3,1),(1,0,1),(1,2,3),(1,3,2),(2,0,2),(2,1,3),(2,3,0),(3,0,0),(3,1,1),(3,2,2),(3,3,3)],\n    [(0,1,3),(0,2,0),(0,3,1),(1,0,1),(1,2,3),(1,3,2),(2,0,3),(2,1,2),(2,3,0),(3,0,0),(3,1,1),(3,2,2),(3,3,3)]]\n    let count := fun a r => (U.filter fun t => X t a = r).card\n    let profile := fun a (g : ℕ) =>\n      ∃ x ∈ values a, count a x = g + 1 ∧ ∀ y ∈ values a, y ≠ x → count a y = g\n    U.card = 13 ∧ (values i).card = 4 ∧ (values j).card = 4 ∧ (values k).card = 4 ∧\n    (values l).card = 6 ∧ (values m).card = 6 ∧\n    profile i 3 ∧ profile j 3 ∧ profile k 3 ∧ profile l 2 ∧ profile m 2 ∧\n    (∀ t, t ∈ U ↔ X t i ∈ values i ∧ X t j ∈ values j ∧ X t k ∈ values k) ∧\n    ∃ (x y z : Fin 5) (f g h : Fin 4 → Fin 10) (v : Fin 6),\n      (x ≠ y ∧ x ≠ z ∧ x ≠ l ∧ x ≠ m ∧ y ≠ z ∧ y ≠ l ∧ y ≠ m ∧ z ≠ l ∧ z ≠ m ∧ l ≠ m) ∧\n      Function.Injective f ∧ Function.Injective g ∧ Function.Injective h ∧\n      (∀ r, r ∈ shapes v ↔ ∃ t ∈ U, X t x = f r.1 ∧ X t y = g r.2.1 ∧ X t z = h r.2.2) ∧\n      ∀ t, t ∈ U ↔ ∃ r ∈ shapes v, X t x = f r.1 ∧ X t y = g r.2.1 ∧ X t z = h r.2.2",
+  "plain_statement": {
+    "zh": "在百行五列、十个符号且任意两列投影均为双射的阵列中，取至少十三行组成 U。若五列使用的符号种数依次至多为 4、4、4、6、6，则恰有十三行，五个上限全部取等。前三列各有一个符号出现四次，其余各三次。后两列各有一个符号出现三次，其余各两次。恰好是 U 中的行在前三列同时使用这三列原有的符号。将前三列重排并逐列重标符号后，这十三行在前三列的投影恰好为所列六表之一。",
+    "en": "In an array with 100 rows, five columns, ten symbols and bijective projections onto every pair of columns, let U consist of at least thirteen rows. If the numbers of symbols in the five columns on U are at most 4, 4, 4, 6, 6 respectively, then U has exactly thirteen rows and all five bounds are attained. Each of the first three columns has frequencies 3, 3, 3, 4 and each of the other two has frequencies 2, 2, 2, 2, 2, 3. Exactly the rows of U reuse symbols from U in all of the first three columns. Up to permuting those three columns and relabeling symbols independently, their projection equals one of the six listed tables."
+  },
+  "brief": {
+    "zh": "可任意选定列的顺序。条件不涉及相容性，结论仅限制可能的投影，未断言存在可扩展的模板。",
+    "en": "The columns may be chosen in any order. No compatibility hypothesis is imposed. The conclusion restricts possible projections and makes no claim that a template extends to a full array."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
