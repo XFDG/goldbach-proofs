@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-nine-templates",
+  "statement": "∀ (X : Fin 100 → Fin 5 → Fin 10) (U : Finset (Fin 100)),\n    (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n    let values := fun i => U.image (fun t => X t i)\n    let reused := fun t => (Finset.univ.filter fun i => X t i ∈ values i).card\n    (∀ i, (values i).card ≤ 4) → 10 ≤ U.card →\n    let templates : Fin 9 → Fin 5 → Fin 10 → Fin 4 := ![\n  ![![0,0,0,0,1,1,2,2,3,3],![0,1,2,3,0,1,0,2,0,3],![0,1,2,3,1,0,3,1,2,1],![0,1,2,3,2,3,1,3,3,0],![0,1,2,3,3,2,2,0,1,2]],\n  ![![0,0,0,0,1,1,2,2,3,3],![0,1,2,3,0,1,0,1,2,3],![0,1,2,3,1,0,2,3,0,1],![0,1,2,3,2,3,3,2,1,0],![0,1,2,3,3,2,1,0,3,2]],\n  ![![0,0,0,0,1,1,2,2,3,3],![0,1,2,3,0,1,0,2,1,3],![0,1,2,3,1,0,2,0,3,1],![0,1,2,3,2,3,3,1,2,0],![0,1,2,3,3,2,1,3,0,2]],\n  ![![0,0,0,0,1,1,2,2,3,3],![0,1,2,3,0,1,0,2,1,3],![0,1,2,3,1,0,2,3,2,0],![0,1,2,3,2,3,3,1,0,2],![0,1,2,3,3,2,1,0,3,1]],\n  ![![0,0,0,0,1,1,2,2,3,3],![0,1,2,3,0,1,0,2,1,3],![0,1,2,3,1,0,3,1,2,0],![0,1,2,3,2,3,1,3,0,2],![0,1,2,3,3,2,2,0,3,1]],\n  ![![0,0,0,1,1,1,2,2,3,3],![0,1,2,0,1,2,0,3,1,3],![0,1,2,1,0,3,2,0,2,3],![0,1,2,2,3,0,3,1,0,2],![0,1,2,3,2,1,1,3,3,0]],\n  ![![0,0,0,1,1,1,2,2,3,3],![0,1,2,0,1,2,0,3,1,3],![0,1,2,1,0,3,2,0,2,3],![0,1,2,2,3,0,3,1,0,3],![0,1,2,3,2,1,1,3,3,0]],\n  ![![0,0,0,1,1,1,2,2,3,3],![0,1,2,0,1,2,0,3,1,3],![0,1,2,1,0,3,2,0,2,3],![0,1,2,2,3,1,3,1,0,2],![0,1,2,3,2,0,1,3,3,1]],\n  ![![0,0,0,1,1,1,2,2,3,3],![0,1,2,0,1,3,0,2,2,3],![0,1,2,1,3,2,3,0,3,1],![0,1,2,2,3,0,1,3,0,3],![0,1,2,3,0,1,2,1,3,2]]]\n    U.card = 10 ∧ (∀ i, (values i).card = 4) ∧\n    (∀ t ∉ U, reused t = 1 ∨ reused t = 2) ∧\n    (Finset.univ.filter fun t => reused t = 1).card = 30 ∧\n    (Finset.univ.filter fun t => reused t = 2).card = 60 ∧\n    ∃ (n : Fin 9) (d : Fin 5 → Fin 5) (r : Fin 10 → Fin 100)\n      (p : Fin 5 → Fin 4 → Fin 10),\n      Function.Injective d ∧ Function.Injective r ∧\n      (∀ t, t ∈ U ↔ ∃ j, r j = t) ∧\n      (∀ i, Function.Injective (p i) ∧ ∀ x, p i x ∈ values (d i)) ∧\n      ∀ i j, X (r j) (d i) = p i (templates n i j)",
+  "plain_statement": {
+    "zh": "在 100 行、5 列、10 个符号的阵列中，任意两列的投影都是双射。取至少 10 行组成集合 U，且每列在 U 中至多出现 4 个不同符号。则 U 恰有 10 行，每列恰用 4 个符号。重排行、列并在各列独立重标这 4 个符号后，U 符合所列 9 个模板之一。其余 90 行中，30 行恰在一列使用 U 中该列出现过的符号，60 行恰在两列这样做。",
+    "en": "In a 100-row array with five columns and ten symbols, every projection onto two distinct columns is bijective. Let U be a set of at least ten rows using at most four distinct symbols in each column. Then U has exactly ten rows and uses exactly four symbols per column. Permuting rows and columns and independently renaming these symbols in each column puts U into one of the nine listed templates. Of the remaining 90 rows, 30 reuse a symbol of U in the same column in exactly one position and 60 do so in exactly two positions."
+  },
+  "brief": {
+    "zh": "模板按列给出。d 和 r 分别将模板列号和行号映到原阵列，p 在每一列将模板符号映回原符号。复用只在同一列计算。断言覆盖所有可能，不要求模板唯一，也不声称能扩展为完整阵列。",
+    "en": "Each template lists its columns. The maps d and r send template columns and rows to those in the array. The map p relabels the four symbols separately in each column. Reuse is counted within the same column. The list is sufficient, with no claim of uniqueness or extendibility."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
