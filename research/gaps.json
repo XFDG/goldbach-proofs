@@ -27876,6 +27876,28 @@
       "route_source": "minor-truncation"
     },
     {
+      "id": "L-goldbach-mols-ten-four-column-templates",
+      "statement": "∀ (X : Fin 100 → Fin 5 → Fin 10) (U : Finset (Fin 100)) (i j k l m : Fin 5),\n    (∀ a b, a ≠ b → Function.Bijective (fun t => (X t a, X t b))) →\n    (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧ k ≠ l ∧ k ≠ m ∧ l ≠ m) →\n    let values := fun a => U.image (fun t => X t a)\n    (values i).card ≤ 4 → (values j).card ≤ 4 → (values k).card ≤ 4 →\n    3 * U.card ≤ 28 + 2 * (values l).card ∧\n    ((values l).card ≤ 7 → 14 ≤ U.card →\n    let shapes : Fin 5 → List (Fin 4 × Fin 4 × Fin 4) := ![\n      [(0,1,2),(0,2,1),(0,3,3),(1,0,2),(1,2,3),(1,3,0),(2,0,1),(2,1,3),(2,2,0),(2,3,2),(3,0,3),(3,1,0),(3,2,2),(3,3,1)],\n      [(0,1,2),(0,2,1),(0,3,3),(1,0,3),(1,2,2),(1,3,0),(2,0,1),(2,1,3),(2,2,0),(2,3,2),(3,0,2),(3,1,0),(3,2,3),(3,3,1)],\n      [(0,1,1),(0,2,2),(0,3,3),(1,0,0),(1,2,3),(1,3,2),(2,0,2),(2,1,3),(2,2,0),(2,3,1),(3,0,3),(3,1,2),(3,2,1),(3,3,0)],\n      [(0,1,1),(0,2,2),(0,3,3),(1,0,2),(1,2,3),(1,3,0),(2,0,0),(2,1,3),(2,2,1),(2,3,2),(3,0,3),(3,1,2),(3,2,0),(3,3,1)],\n      [(0,1,2),(0,2,1),(0,3,3),(1,0,2),(1,2,3),(1,3,0),(2,0,0),(2,1,3),(2,2,2),(2,3,1),(3,0,3),(3,1,1),(3,2,0),(3,3,2)]]\n    let hit := fun t a => if X t a ∈ values a then (1 : ℕ) else 0\n    let count := fun a r => (U.filter fun t => X t a = r).card\n    let profile := fun a => (values a).card = 4 ∧\n      (∀ r ∈ values a, count a r = 3 ∨ count a r = 4) ∧\n      ((values a).filter fun r => count a r = 3).card = 2 ∧\n      ((values a).filter fun r => count a r = 4).card = 2\n    U.card = 14 ∧ (values l).card = 7 ∧\n    (∀ t ∉ U, let n := hit t i + hit t j + hit t k + hit t l\n              n = 1 ∨ n = 2) ∧\n    profile i ∧ profile j ∧ profile k ∧\n    (∀ r ∈ values l, 1 ≤ count l r ∧ count l r ≤ 4) ∧\n    ∃ (x y z : Fin 5) (f g h : Fin 4 → Fin 10) (v : Fin 5),\n      (x ≠ y ∧ x ≠ z ∧ x ≠ l ∧ x ≠ m ∧ y ≠ z ∧ y ≠ l ∧ y ≠ m ∧ z ≠ l ∧ z ≠ m ∧ l ≠ m) ∧\n      Function.Injective f ∧ Function.Injective g ∧ Function.Injective h ∧\n      (∀ r, r ∈ shapes v ↔ ∃ t ∈ U, X t x = f r.1 ∧ X t y = g r.2.1 ∧ X t z = h r.2.2) ∧\n      ∀ t, t ∈ U ↔ ∃ r ∈ shapes v, X t x = f r.1 ∧ X t y = g r.2.1 ∧ X t z = h r.2.2)",
+      "plain_statement": {
+        "zh": "在百行五列、十个符号且任意两列投影均为双射的阵列中，取任意行集 U。若三个指定列各至多出现四个符号，另一列出现 q 个符号，则 3|U| ≤ 28 + 2q。若 q ≤ 7 且 |U| ≥ 14，则 |U| = 14、q = 7，三个指定列各有四个符号，出现次数分别为 3、3、4、4。重排这三列并分别重标符号后，其投影恰为所列五种模板之一。其余每行在这四列中恰有一或两列沿用 U 在该列出现过的符号。第四列中每个已使用符号在 U 内至多出现四次。",
+        "en": "Consider an array with 100 rows, five columns, ten symbols and bijective projections onto every pair of columns. If a row set U uses at most four symbols in each of three chosen columns and q in a fourth, then 3|U| ≤ 28 + 2q. If q ≤ 7 and |U| ≥ 14 then |U| = 14 and q = 7. Each of the three columns has frequencies 3, 3, 4, 4. After permuting these columns and relabeling symbols separately their projection is one of the five displayed templates. In the four columns every other row reuses a symbol of U in exactly one or two columns. No fourth-column symbol occurs more than four times in U."
+      },
+      "brief": {
+        "zh": "第五列不受额外限制。这里给出必要条件，未断言存在达到等号的完整阵列。",
+        "en": "The fifth column has no extra restriction. These are necessary conditions and do not assert that an array attaining equality exists."
+      },
+      "imports": [],
+      "program": "foundation",
+      "parallel": true,
+      "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+      "track": "mols-ten-cross",
+      "role": "lemma",
+      "depends_on": [],
+      "module": "Conjectures.Goldbach.MolsTenFourColumnTemplates",
+      "file": "lean/Conjectures/Goldbach/MolsTenFourColumnTemplates.lean",
+      "route_source": "mols-ten-cross"
+    },
+    {
       "id": "L-goldbach-no-fan-cover86",
       "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      86 ≤ n ∧ (n = 86 →\n        ∃ i j k l m : Fin 5,\n          (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧\n            k ≠ l ∧ k ≠ m ∧ l ≠ m) ∧\n          (lines i).card = 6 ∧ (lines j).card = 6 ∧ (lines k).card = 6 ∧\n          (lines l).card = 3 ∧ (lines m).card = 3)",
       "plain_statement": {
