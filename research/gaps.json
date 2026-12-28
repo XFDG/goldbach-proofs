@@ -27876,6 +27876,28 @@
       "route_source": "minor-truncation"
     },
     {
+      "id": "L-goldbach-mols-ten-five-orbit-incidence",
+      "statement": "by\n  classical\n  let R := Fin 100\n  let I := Fin 5\n  let S := Fin 10\n  let Table := R → I → S\n  let Valid (X : Table) : Prop :=\n    ∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))\n  let relabel (X : Table) (σ : Equiv.Perm I) (π : I → Equiv.Perm S) : Table :=\n    fun t i => π i (X t (σ i))\n  let Normal (Y : Table) (b c : Equiv.Perm S) : Prop :=\n    Equiv.Perm.sign b = 1 ∧ Equiv.Perm.sign c = 1 ∧\n    (∀ t, Y t 0 = 0 → Y t 2 = Y t 1 ∧ Y t 3 = Y t 1 ∧ Y t 4 = Y t 1) ∧\n    (∀ t, Y t 1 = 0 → Y t 2 = Y t 0 ∧ Y t 3 = b (Y t 0) ∧ Y t 4 = c (Y t 0))\n  let Free (b : Equiv.Perm S) : Prop := ∀ x, b (b x) = x → b x = x\n  let Good (X : Table) : Prop :=\n    ∃ (σ : Equiv.Perm I) (π : I → Equiv.Perm S) (b c : Equiv.Perm S),\n      Normal (relabel X σ π) b c ∧ (Free b ∨ Free c ∨ Free (b.symm.trans c))\n  let Symmetry (X : Table) :=\n    {g : Equiv.Perm R × Equiv.Perm I // ∃ p : I → Equiv.Perm S, ∀ t i, X (g.1 t) (g.2 i) = p i (X t i)}\n  let mark (x a : S) : ℕ := if x = a then 1 else 0\n  let count (w : I → S) (a : S) := ∑ i, mark (w i) a\n  let freq (F : Finset (I → S)) (a : S) (n : ℕ) := (F.filter fun w => count w a = n).card\n  exact ∀ X : Table, Valid X → ¬ Good X → 5 ∣ Nat.card (Symmetry X) →\n    ∃ (U : Finset S) (F : Finset (I → S)),\n      U.card = 5 ∧ F.card = 19 ∧\n      (∀ d : I, d ≠ 0 → ∀ a b : S, (if a ∈ U then 1 else 0) * mark a b +\n        (∑ w ∈ F, ∑ i, mark (w i) a * mark (w (d+i)) b) = 1) ∧\n      (∀ w ∈ F, ∀ a, count w a ≤ 2) ∧\n      (∀ a ∈ U, freq F a 1 = 9 ∧ freq F a 2 = 0) ∧\n      (∀ a ∉ U, freq F a 1 = 6 ∧ freq F a 2 = 2) ∧\n      (∀ a b, a ≠ b → (∑ w ∈ F, count w a * count w b) = 4) ∧\n      (∀ w ∈ F, (∑ a, count w a) = 5)",
+      "plain_statement": {
+        "zh": "取十个符号上的百行五列阵列 X，要求任意两个不同列的有序对投影均为双射。假设 X 不满足下述 Good 条件，且其完整自同构群的阶能被 5 整除。则存在一个含 5 个符号的集合 U 和一个含 19 个不同五元组的集合 F，满足下述有序对计数和重数条件。",
+        "en": "Let X have 100 rows and five columns on ten symbols, with each projection onto two distinct columns bijective. Suppose X fails Good as defined below and the order of its full automorphism group is divisible by 5. Then there are a set U of five symbols and a set F of nineteen distinct words of length five satisfying the ordered pair counts and multiplicity conditions below."
+      },
+      "imports": [],
+      "program": "foundation",
+      "parallel": true,
+      "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+      "track": "mols-ten-cross",
+      "role": "lemma",
+      "depends_on": [],
+      "brief": {
+        "zh": "Good 指列置换和各列独立的符号重标后，存在偶置换 b,c，使第一列为零的行形如 (0,x,x,x,x)，第二列为零的行形如 (x,0,x,b(x),c(x))，且 b、c、c ∘ b⁻¹ 中至少一个没有二循环。群阶按可由逐列重标实现的行列置换对计数。下标按模 5 相加。取 U 中每个符号对应的常值词各一次，再取 F 中每个词的五个循环移位。对每个非零偏移 d 和每对符号 a,b，从位置 0 到位置 d 的有序对 (a,b) 总共出现一次。令 m(w,a) 为 a 在词 w 中的出现次数。对每个 w ∈ F，各符号的重数之和为 5，且每个重数至多为 2。对 U 内的每个符号，F 中恰出现一次和恰出现两次的词数分别为 9 和 0，对 U 外的每个符号则为 6 和 2。对不同符号 a,b，所有 w ∈ F 的 m(w,a)m(w,b) 之和等于 4。结论只要求存在满足这些计数的 U,F。",
+        "en": "Good means that after permuting columns and independently relabeling symbols in each column, there are even permutations b,c such that rows starting with zero have form (0,x,x,x,x) and rows with second entry zero have form (x,0,x,b(x),c(x)), with at least one of b, c, c ∘ b⁻¹ having no two-cycle. Count pairs of row and column permutations realizable by columnwise symbol relabelings. Indices are modulo 5. Take one constant word for each member of U and all five cyclic shifts of each word in F. For every nonzero offset d and every pair of symbols a,b, exactly one resulting word has entries (a,b) at positions (0,d). Multiplicities m(w,a) sum to 5 over a for each w in F and are at most 2. The numbers of words in F with multiplicity one and two are respectively 9 and 0 for each symbol in U, and 6 and 2 for each symbol outside U. For distinct symbols a,b, the sum of m(w,a)m(w,b) over F equals 4. Only existence of sets satisfying these counts is required."
+      },
+      "module": "Conjectures.Goldbach.MolsTenFiveOrbitIncidence",
+      "file": "lean/Conjectures/Goldbach/MolsTenFiveOrbitIncidence.lean",
+      "route_source": "mols-ten-cross"
+    },
+    {
       "id": "L-goldbach-no-fan-cover86",
       "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      86 ≤ n ∧ (n = 86 →\n        ∃ i j k l m : Fin 5,\n          (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧\n            k ≠ l ∧ k ≠ m ∧ l ≠ m) ∧\n          (lines i).card = 6 ∧ (lines j).card = 6 ∧ (lines k).card = 6 ∧\n          (lines l).card = 3 ∧ (lines m).card = 3)",
       "plain_statement": {
