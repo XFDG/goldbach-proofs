@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-cover-fourteen-frame",
+  "statement": "by\n  classical\n  let rows : List (Nat × Nat × Nat × Nat × Nat) :=\n    [(0,1,1,0,0), (1,0,2,0,3), (0,2,2,1,1), (2,0,0,1,4),\n     (3,3,1,1,6), (0,3,3,2,2), (3,1,2,2,4), (1,2,3,3,4),\n     (1,3,0,4,5), (2,1,3,4,6), (2,2,1,5,3), (3,0,3,5,5),\n     (2,3,2,6,0), (3,2,0,6,2)]\n  exact ∀ X : Fin 100 → Fin 5 → Fin 10,\n    (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n    ¬ (∀ a b c r s : Nat, (a,b,c,r,s) ∈ rows →\n      ∃ t, (X t 0).val = a ∧ (X t 1).val = b ∧ (X t 2).val = c ∧\n        (X t 3).val = r ∧ (X t 4).val = s)",
+  "plain_statement": {
+    "zh": "在由十个符号组成的 100 行 5 列阵列中，如果任意两列的投影都是双射，那么题面所列的 14 个五元组不能全部作为行出现。行的位置不限。",
+    "en": "In a 100-row, five-column array on ten symbols with bijective projection on every pair of distinct columns, the fourteen specified tuples cannot all occur as rows, in any order."
+  },
+  "brief": {
+    "zh": "符号编号为 0 到 9。清单中的 14 行在每一对列上都没有重复。问能否再添 86 行，使每一对列都恰好出现所有 100 个有序符号对。这个引理只排除该指定构形，不要求补入的行预先满足其他布局条件。",
+    "en": "Symbols are numbered from 0 to 9. The fourteen rows have no repeated pair in any two columns. The obstruction concerns adding 86 rows so that every ordered pair appears exactly once in each projection. No further layout restrictions are imposed on those rows."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
