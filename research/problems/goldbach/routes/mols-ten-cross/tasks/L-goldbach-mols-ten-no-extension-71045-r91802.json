@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-no-extension-71045-r91802",
+  "statement": "¬ ∃ X : Fin 100 → Fin 5 → Fin 10,\n    (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) ∧\n    ∀ z ∈ ([0, 1111, 2222, 3333, 4444, 5555, 6666, 7777, 8888, 9999, 10123, 20231, 30342, 40415, 50568, 60679, 70754, 80897, 90986, 11250, 33264, 88275, 64283, 76298, 95219, 57206, 49247, 62056, 25846, 34196, 41736, 78516, 13476, 89326, 71045, 91802] : List ℕ), ∃ t,\n      10000*(X t 0).val + 1000*(X t 1).val + 100*(X t 2).val + 10*(X t 3).val + (X t 4).val = z",
+  "plain_statement": {
+    "zh": "不存在一个 100 行、5 列、符号为 0 至 9 的阵列，同时满足以下两个条件。任意两列上每个有序符号对恰好出现一次。阵列含有下列全部 36 个五元组，行序不限，前导零保留。00000, 01111, 02222, 03333, 04444, 05555, 06666, 07777, 08888, 09999, 10123, 20231, 30342, 40415, 50568, 60679, 70754, 80897, 90986, 11250, 33264, 88275, 64283, 76298, 95219, 57206, 49247, 62056, 25846, 34196, 41736, 78516, 13476, 89326, 71045, 91802。",
+    "en": "No array with 100 rows, five columns and symbols 0 through 9 has both properties below. Each ordered pair of symbols occurs exactly once in every pair of distinct columns. All 36 of the following five-tuples occur as rows in any order, with leading zeros retained. 00000, 01111, 02222, 03333, 04444, 05555, 06666, 07777, 08888, 09999, 10123, 20231, 30342, 40415, 50568, 60679, 70754, 80897, 90986, 11250, 33264, 88275, 64283, 76298, 95219, 57206, 49247, 62056, 25846, 34196, 41736, 78516, 13476, 89326, 71045, 91802."
+  },
+  "brief": {
+    "zh": "给定的 36 行在任意两列上都没有重复的有序符号对，但无法再补 64 行得到上述阵列。这个结论只排除这组指定行。",
+    "en": "The 36 prescribed rows have distinct ordered pairs on every pair of columns, yet cannot be extended by 64 more rows to such an array. This rules out only the specified configuration."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
