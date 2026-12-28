@@ -27876,6 +27876,28 @@
       "route_source": "minor-truncation"
     },
     {
+      "id": "L-goldbach-mols-ten-twin-blocks",
+      "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      n < 90 →\n      ∃ (i j : Fin 5) (U V W Z : Finset (Fin 10)),\n        i ≠ j ∧ Disjoint U W ∧ Disjoint V Z ∧\n        (U.card = 3 ∧ V.card = 3 ∧ ∀ a ∈ U, ∀ b ∈ V, compatible i j a b) ∧\n        (W.card = 3 ∧ Z.card = 3 ∧ ∀ a ∈ W, ∀ b ∈ Z, compatible i j a b)",
+      "plain_statement": {
+        "zh": "设一个 100 行、5 列、10 个符号的阵列的任意两列投影均为双射。按各条线上的置换奇偶性判定相容。假定每条线在任一其他方向至多有三条相容线。标记所有参加三乘三完全相容块的线。若这些线共覆盖少于 90 行，则存在两个不同的方向，在这同一对方向之间有两个三乘三完全相容块，且两个块在各自一侧使用的线都互不相交。",
+        "en": "Consider a 100-row, five-column array on ten symbols with bijective projections onto every pair of columns. Use the parities of the permutations on each line to define compatibility. Assume every line is compatible with at most three lines in each other direction. Mark all lines belonging to a complete three-by-three compatibility block. If their union covers fewer than 90 rows, then some pair of distinct directions supports two complete three-by-three compatibility blocks that share no line on either side."
+      },
+      "brief": {
+        "zh": "线由一个方向及该列的一个固定符号指定。一个块由两个方向各三条线组成，两侧各取一条的九种组合都相容。行覆盖按标记线的并集去重。结论同时给出两个块的公共方向对，不要求覆盖恰好为 86 行，也不假定母命题失败。",
+        "en": "A line fixes one symbol in one column. Each block consists of three lines on either side with all nine cross pairs compatible. Coverage counts each row of the union once. Both blocks use the same pair of directions. The result requires neither exact coverage of 86 rows nor failure of the parent normalization."
+      },
+      "imports": [],
+      "program": "foundation",
+      "parallel": true,
+      "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+      "track": "mols-ten-cross",
+      "role": "lemma",
+      "depends_on": [],
+      "module": "Conjectures.Goldbach.MolsTenTwinBlocks",
+      "file": "lean/Conjectures/Goldbach/MolsTenTwinBlocks.lean",
+      "route_source": "mols-ten-cross"
+    },
+    {
       "id": "L-goldbach-no-fan-cover86",
       "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      86 ≤ n ∧ (n = 86 →\n        ∃ i j k l m : Fin 5,\n          (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧\n            k ≠ l ∧ k ≠ m ∧ l ≠ m) ∧\n          (lines i).card = 6 ∧ (lines j).card = 6 ∧ (lines k).card = 6 ∧\n          (lines l).card = 3 ∧ (lines m).card = 3)",
       "plain_statement": {
