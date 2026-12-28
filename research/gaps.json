@@ -27876,6 +27876,28 @@
       "route_source": "minor-truncation"
     },
     {
+      "id": "L-goldbach-mols-ten-masked-transversal-cut",
+      "statement": "by\n  classical\n  let T := Fin 100\n  let I := Fin 5\n  let S := Fin 10\n  let View := T → I → Option S\n  let Blanks (Y : View) (i : I) := Finset.univ.filter (fun t => Y t i = none)\n  let Line (Y : View) (i : I) (R : Finset T) :=\n    R.card = 10 ∧ R ⊆ Blanks Y i ∧\n      ∀ j, i ≠ j → ∀ b : S, (∃ t, Y t j = some b) →\n        (R.filter (fun t => Y t j = some b)).card = 1\n  let Cut (Y : View) (i : I) (R : Finset T) :=\n    ∃ (W : Finset T) (m : ℕ), W ⊆ Blanks Y i \\ R ∧\n      (∀ U, Line Y i U → Disjoint U R → m ∣ (W ∩ U).card) ∧ ¬ m ∣ W.card\n  exact ∀ (Y : View) (i : I),\n    (Cut Y i ∅ ∨ ∃ t ∈ Blanks Y i, ∀ R, Line Y i R → t ∈ R → Cut Y i R) →\n    ¬ ∃ (X : T → I → S) (A : I → Finset S),\n      (∀ j k, j ≠ k → Function.Bijective (fun t => (X t j, X t k))) ∧\n      (fun t j => if X t j ∈ A j then none else some (X t j)) = Y",
+      "plain_statement": {
+        "zh": "给定一个百行五列、每格为空或为十个符号之一的表 Y 和一列 i。若第 i 列直接有下述整除障碍，或能选定一个空格使经过它的每条候选线删除后都有整除障碍，则 Y 不可能由一个任意两列投影均为双射的十符号阵列逐列隐藏整组符号得到。",
+        "en": "Let Y have 100 rows and five columns, with each entry either blank or one of ten symbols. Fix a column i. Suppose the divisibility obstruction below holds directly in i, or there is a blank in i such that the obstruction holds after removing any candidate line through that blank. Then Y cannot arise by hiding whole symbol classes in each column of an array with bijective projections onto every pair of distinct columns."
+      },
+      "brief": {
+        "zh": "候选线是第 i 列中含十个空格的行集，在其他每列恰好遇到每个可见符号一次。直接检验时令 R 为空集，分支检验时令 R 为所选候选线。整除障碍指存在第 i 列空格中与 R 不交的行集 W 和自然数 m，使每条与 R 不交的候选线与 W 的交集大小均可被 m 整除，但 W 的大小不可被 m 整除。W 与 m 可随 R 变化。每列可以独立选择要隐藏的符号集合，同一列中同一符号的所有出现必须同时隐藏或同时保留。",
+        "en": "A candidate line consists of ten rows blank in i and meets each visible symbol in each other column exactly once. Take R empty for the direct test or equal to the chosen line in a branch. An obstruction consists of a set W of blank rows in i outside R and a natural number m such that every candidate line disjoint from R meets W in a multiple of m rows, yet m does not divide the size of W. Both W and m may depend on R. The set of hidden symbols may vary by column. All occurrences of a symbol in a given column must be hidden together or all left visible."
+      },
+      "imports": [],
+      "program": "foundation",
+      "parallel": true,
+      "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+      "track": "mols-ten-cross",
+      "role": "lemma",
+      "depends_on": [],
+      "module": "Conjectures.Goldbach.MolsTenMaskedTransversalCut",
+      "file": "lean/Conjectures/Goldbach/MolsTenMaskedTransversalCut.lean",
+      "route_source": "mols-ten-cross"
+    },
+    {
       "id": "L-goldbach-no-fan-cover86",
       "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      86 ≤ n ∧ (n = 86 →\n        ∃ i j k l m : Fin 5,\n          (i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ i ≠ m ∧ j ≠ k ∧ j ≠ l ∧ j ≠ m ∧\n            k ≠ l ∧ k ≠ m ∧ l ≠ m) ∧\n          (lines i).card = 6 ∧ (lines j).card = 6 ∧ (lines k).card = 6 ∧\n          (lines l).card = 3 ∧ (lines m).card = 3)",
       "plain_statement": {
