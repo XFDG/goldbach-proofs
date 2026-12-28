@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-fixed-signature-table",
+  "statement": "by\n  classical\n  exact\n    ∀ (X : Fin 100 → Fin 5 → Fin 10)\n      (E : Fin 5 → Fin 10 → Fin 5 → Equiv.Perm (Fin 10)),\n      (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n      (∀ (t : Fin 100) (i j k : Fin 5), j ≠ i → k ≠ i →\n        E i (X t i) k ((E i (X t i) j).symm (X t j)) = X t k) →\n      let s := fun (i : Fin 5) (a : Fin 10) (k : Fin 5) =>\n        decide (Equiv.Perm.sign (E i a k) = 1)\n      let compatible := fun (i j : Fin 5) (a b : Fin 10) =>\n        ∀ k l, k ≠ i → k ≠ j → l ≠ i → l ≠ j →\n          (s i a k = s i a l ↔ s j b k = s j b l)\n      let lines := fun i : Fin 5 => Finset.univ.filter fun a : Fin 10 =>\n        ∃ (j : Fin 5) (U V : Finset (Fin 10)), i ≠ j ∧\n          (U.card = 3 ∧ V.card = 3 ∧ ∀ u ∈ U, ∀ v ∈ V, compatible i j u v) ∧ a ∈ U\n      let n := (Finset.univ.filter fun t : Fin 100 => ∃ i, X t i ∈ lines i).card\n      (¬ ∃ i j a, i ≠ j ∧\n        4 ≤ (Finset.univ.filter (fun b : Fin 10 => compatible i j a b)).card) →\n      n = 86 →\n      let reference : Fin 5 → Fin 8 → Nat := ![\n        ![3,0,0,3,0,2,2,0],\n        ![2,0,0,2,0,3,3,0],\n        ![3,0,0,2,0,2,3,0],\n        ![0,2,3,0,3,0,0,2],\n        ![3,0,0,2,0,3,2,0]]\n      let bit := fun (i : Fin 5) (x : Fin 8) (k : Fin 5) =>\n        if i = k then false else x.val.testBit (if k.val < i.val then k.val else k.val - 1)\n      let pairs := fun i j : Fin 5 =>\n        ∑ a : Fin 10, (Finset.univ.filter fun b : Fin 10 => compatible i j a b).card\n      ∃ (σ : Equiv.Perm (Fin 5)) (flip : Fin 5 → Bool) (z : Fin 5 → Fin 10 → Fin 8),\n        (lines (σ 0)).card = 3 ∧ (lines (σ 1)).card = 3 ∧\n        (lines (σ 2)).card = 6 ∧ (lines (σ 3)).card = 6 ∧ (lines (σ 4)).card = 6 ∧\n        (∀ i a k l, k ≠ i → l ≠ i →\n          (bit i (z i a) k ^^ bit i (z i a) l) =\n            ((s (σ i) a (σ k) ^^ flip k) ^^ (s (σ i) a (σ l) ^^ flip l))) ∧\n        (∀ i x, (Finset.univ.filter (fun a => z i a = x)).card = reference i x) ∧\n        let c := fun i j => pairs (σ i) (σ j)\n        (c 0 1 = 24 ∧ c 0 2 = 25 ∧ c 0 3 = 24 ∧ c 0 4 = 25 ∧\n         c 1 2 = 25 ∧ c 1 3 = 25 ∧ c 1 4 = 24 ∧\n         c 2 3 = 26 ∧ c 2 4 = 26 ∧ c 3 4 = 25) ∧\n        c 0 1 + c 0 2 + c 0 3 + c 0 4 + c 1 2 + c 1 3 + c 1 4 + c 2 3 + c 2 4 + c 3 4 = 249",
+  "plain_statement": {
+    "zh": "在十符号、任意两列投影均为双射的五列阵列中，按题面定义相容性，并标记参加相容三乘三块的线。若每条线在每个其他方向至多有三条相容线，且标记线覆盖恰好 86 行，则可重排五个方向，并对每个坐标统一选取是否翻转奇偶位，使各方向的线签名重数具有题面所列的固定表。此时十个无序方向对的相容线对数分别为三个 24、五个 25 和两个 26，合计 249。",
+    "en": "In a five-column array on ten symbols with bijective two-column projections, mark the lines belonging to compatible three-by-three blocks. Suppose each line has at most three compatible partners in every other direction and the marked lines cover exactly 86 rows. The directions can then be reordered and one bit flip chosen per coordinate so that the line signatures have the fixed multiplicities in the statement. Among the ten unordered pairs of directions, three have 24 compatible line pairs, five have 25 and two have 26, for a total of 249."
+  },
+  "brief": {
+    "zh": "一条线的签名记录通往其余四个坐标的置换奇偶性，四位同时取反视为相同。删去本方向后按坐标次序读位，以末位为零的代表编码为 0 到 7。固定表列出每个编码的线数。这个结论只约束签名及相容线对数，不断言能取到 86 行，也不断言完整阵列唯一。",
+    "en": "A line signature records the permutation parities in the other four coordinates, up to complementing all four bits. Omit the line direction, take the bits in coordinate order and choose the representative with final bit zero. Its first three bits, least significant first, give a code from 0 to 7. The table counts the lines of each code. This does not assert attainability of 86 or uniqueness of a complete array."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
