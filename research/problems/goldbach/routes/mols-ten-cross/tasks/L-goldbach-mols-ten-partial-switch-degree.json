@@ -1,0 +1,19 @@
+{
+  "id": "L-goldbach-mols-ten-partial-switch-degree",
+  "statement": "by\n  classical\n  let T := Fin 100\n  let I := Fin 5\n  let S := Fin 10\n  let Move (X : T → I → S) (k : I) (A : Finset S) :=\n    ∃ z : T → S,\n      (∀ i, k ≠ i → Function.Injective (fun t => (z t, X t i))) ∧\n      (∀ p, X p k ∉ A → z p = X p k) ∧\n      (∃ p, X p k ∈ A ∧ z p = X p k) ∧\n      ∃ q, X q k ∈ A ∧ z q ≠ X q k\n  exact ∀ X : T → I → S,\n    (∀ i j, i ≠ j → Function.Bijective (fun t => (X t i, X t j))) →\n    ∀ (k : I) (a : S), (Finset.univ.filter fun b : S => b ≠ a ∧ Move X k {a, b}).card ≤ 5",
+  "plain_statement": {
+    "zh": "设 X 是百行五列的十符号阵列，任意两个不同列上的投影均为双射。任取一列 k 和一个符号 a。与 a 不同且允许在第 k 列对符号对 {a, b} 做下述部分替换的符号 b 至多有 5 个。",
+    "en": "Let X be a 100-row, five-column array over ten symbols with bijective projections onto every pair of distinct columns. Fix any column k and any symbol a. At most five symbols b distinct from a admit the partial replacement described below for the pair {a, b} in column k."
+  },
+  "brief": {
+    "zh": "用一列十符号取值的 z 替换第 k 列，要求 z 与其余每一列组成的有序对在各行间互不重复。原值不在 {a, b} 中的行保持不变。在原值属于 {a, b} 的行中，至少一行保持原值，至少一行改变。不同的 b 可以使用不同的 z。",
+    "en": "Replace column k by a column z over the same ten symbols. For each other column, its ordered pairs with z must be distinct across rows. Entries whose original value lies outside {a, b} are unchanged. Among the entries originally in {a, b}, at least one stays unchanged and at least one changes. The replacement z may depend on b."
+  },
+  "imports": [],
+  "program": "foundation",
+  "parallel": true,
+  "source": "https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-mols-ten-cross-avoiding-shared-transpositions",
+  "track": "mols-ten-cross",
+  "role": "lemma",
+  "depends_on": []
+}
